@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ business.name }} | Clean Water & Solar Solutions{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-image"></div>
+  <div class="container hero-content">
+    <div class="eyebrow light-eyebrow"><span></span> WATER • PUMPING • SOLAR</div>
+    <h1>Better water.<br><em>Better living.</em></h1>
+    <p>Reliable water purification, pumping and solar water heating solutions designed around your home, business or farm.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('products') }}">Explore our products <span>→</span></a><a class="btn btn-outline-light" href="{{ url_for('contact') }}">Talk to our team</a></div>
+    <div class="hero-note"><span class="note-line"></span> Helping you make every drop count.</div>
+  </div>
+  <div class="hero-index">01 <span>/</span> 03</div>
+</section>
+<section class="trust-strip"><div class="container trust-items"><div><b>01</b><span>Quality-focused<br>solutions</span></div><div><b>02</b><span>Guidance for the<br>right system</span></div><div><b>03</b><span>Residential &<br>commercial</span></div><div><b>04</b><span>Support from enquiry<br>to installation</span></div></div></section>
+<section class="section intro-section"><div class="container intro-grid"><div><div class="eyebrow"><span></span> WHAT WE DO</div><h2>Solutions that keep<br>life <em>flowing.</em></h2></div><div class="intro-copy"><p class="lead">From cleaner drinking water to dependable pumping and solar-heated water, we help you choose solutions that work for your needs.</p><p>Every project is different. We take time to understand your water source, daily demand and site requirements before recommending a suitable system.</p><a class="text-link" href="{{ url_for('about') }}">Get to know us <span>↗</span></a></div></div></section>
+<section class="section services-band"><div class="container"><div class="section-heading"><div><div class="eyebrow"><span></span> OUR EXPERTISE</div><h2>What can we help<br>you <em>solve?</em></h2></div><p>Explore our core solutions for clean water, efficient water movement and renewable hot water.</p></div><div class="service-cards">
+  <a class="service-card" href="{{ url_for('products', category='Water Purification') }}"><div class="service-num">01 / PURIFICATION</div><div class="service-icon">◉</div><h3>Water purification</h3><p>Filtration and treatment options for better-quality water at home and work.</p><span class="card-arrow">↗</span></a>
+  <a class="service-card" href="{{ url_for('products', category='Water Pumps') }}"><div class="service-num">02 / PUMPING</div><div class="service-icon">≈</div><h3>Water pumps</h3><p>Solutions for boreholes, water transfer, irrigation and reliable supply.</p><span class="card-arrow">↗</span></a>
+  <a class="service-card" href="{{ url_for('products', category='Solar Water Heaters') }}"><div class="service-num">03 / SOLAR</div><div class="service-icon">☼</div><h3>Solar water heaters</h3><p>Use the power of the sun to support efficient water heating.</p><span class="card-arrow">↗</span></a>
+</div></div></section>
+<section class="section products-section"><div class="container"><div class="section-heading"><div><div class="eyebrow"><span></span> FEATURED PRODUCTS</div><h2>Explore our <em>range.</em></h2></div><a class="text-link" href="{{ url_for('products') }}">View all products ↗</a></div><div class="product-grid">{% for product in products %}{% include "_product_card.html" %}{% endfor %}</div></div></section>
+<section class="cta-section"><div class="container cta-inner"><div><div class="eyebrow light-eyebrow"><span></span> LET'S FIND YOUR SOLUTION</div><h2>Not sure what<br>you <em>need?</em></h2></div><div><p>Tell us about your project. We can help you work out the right product, capacity and next step.</p><a class="btn btn-primary" href="https://wa.me/{{ business.phone_link }}?text={{ business.whatsapp_message|urlencode }}" target="_blank" rel="noopener">Enquire on WhatsApp ↗</a></div></div></section>
+{% endblock %}
