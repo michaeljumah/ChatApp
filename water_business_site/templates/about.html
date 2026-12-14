@@ -1,7 +1,0 @@
-{% extends "base.html" %}
-{% block title %}About Us | {{ business.name }}{% endblock %}
-{% block content %}
-<section class="page-hero"><div class="container"><div class="eyebrow light-eyebrow"><span></span> ABOUT OUR BUSINESS</div><h1>Built around<br><em>what matters.</em></h1><p>Practical solutions for cleaner water, dependable supply and efficient energy use.</p></div></section>
-<section class="section"><div class="container split-content"><div><div class="eyebrow"><span></span> WHO WE ARE</div><h2>Your water and<br>energy partner.</h2></div><div><p class="lead">At {{ business.name }}, our focus is helping customers identify suitable water and solar solutions for their needs.</p><p>Whether you are improving drinking water quality, planning a borehole pumping system or exploring solar water heating, we aim to make the process clear and straightforward.</p><p>Use this page to add your real company history, team credentials, service coverage, certifications and project experience before publishing.</p><a class="btn btn-dark" href="{{ url_for('contact') }}">Start a conversation ↗</a></div></div></section>
-<section class="values-section"><div class="container values-grid"><div><span>01</span><h3>Understand first</h3><p>We begin with your water source, usage and site requirements.</p></div><div><span>02</span><h3>Recommend clearly</h3><p>We explain options and important system considerations.</p></div><div><span>03</span><h3>Support your project</h3><p>We help you take the next step with confidence.</p></div></div></section>
-{% endblock %}

@@ -1,9 +1,0 @@
-{% extends "base.html" %}
-{% block title %}Products | {{ business.name }}{% endblock %}
-{% block content %}
-<section class="page-hero"><div class="container"><div class="eyebrow light-eyebrow"><span></span> OUR PRODUCT RANGE</div><h1>Find the right<br><em>solution.</em></h1><p>Browse water purification, pumping and solar water heating products.</p></div></section>
-<section class="section"><div class="container">
-  <form class="catalog-tools" method="get" action="{{ url_for('products') }}"><input type="search" name="q" value="{{ query }}" placeholder="Search products..."><select name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c }}" {% if selected == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><button class="btn btn-dark" type="submit">Filter products</button></form>
-  {% if products %}<div class="product-grid">{% for product in products %}{% include "_product_card.html" %}{% endfor %}</div>{% else %}<div class="empty-state"><h2>No matching products</h2><p>Try another search or browse all products.</p><a class="btn btn-dark" href="{{ url_for('products') }}">Show all products</a></div>{% endif %}
-</div></section>
-{% endblock %}
