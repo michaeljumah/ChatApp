@@ -93,7 +93,7 @@ All product enquiry buttons use the WhatsApp number in `BUSINESS["phone_link"]`.
 
 ```bash
 pip install gunicorn
-gunicorn --workers 3 --bind 127.0.0.1:8000 app:app
+gunicorn --workers 3 --bind 127.0.0.1:8085 app:app
 ```
 
 Configure Nginx to proxy your domain to `127.0.0.1:8000`, then enable HTTPS with your certificate provider. Do not expose Flask's development server directly to the public internet.
