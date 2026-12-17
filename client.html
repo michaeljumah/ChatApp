@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Chat Room</title>
+    </head>
+    <body>
+        <h1>Chat Room</h1>
+        <div id="message"></div>
+
+        <input type="text" id="messageinput" placeholder="Enter your name">
+        <button onclick="sendMessage()">Send</button>
+
+        <script>
+            //connect to websocket server
+            const socket = new WebSocket('ws://localhost:8765');
+            const message = document.getElementById("message");
+            const input = document.getElementById("messageinput");
+
+
+            //display meassage received from server
+            socket.on
+        </script>
+
+    </body>
+        
+</html>
