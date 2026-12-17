@@ -7,32 +7,31 @@
         <h1>Chat Room</h1>
         <div id="message"></div>
 
-        <input type="text" id="messageinput" placeholder="Enter your name">
+        <input type="text" id="messageinput" placeholder="Enter your message">
         <button onclick="sendMessage()">Send</button>
 
         <script>
-            //connect to websocket server
+            // connect to websocket server
+            //const socket = new WebSocket('ws://localhost:8765');
             const socket = new WebSocket('ws://localhost:8765');
-            const message = document.getElementById("message");
+
+            const chatBox = document.getElementById("message");
             const input = document.getElementById("messageinput");
 
-
-            //display meassage received from server
-            socket.onmessage = function(event){
-                const message = documment.createElement("p");
-                message.textContent = event.data;
-                message.appendChild(message);
+            // display message received from server
+            socket.onmessage = function(event) {
+                const msgElement = document.createElement("p");
+                msgElement.textContent = event.data;
+                chatBox.appendChild(msgElement);
             };
 
-            //send message to the server
-            function sendMessage(){
+            // send message to the server
+            function sendMessage() {
                 if (socket.readyState === WebSocket.OPEN && input.value.trim()) {
                     socket.send(input.value.trim());
                     input.value = '';
                 }
             }
         </script>
-
     </body>
-        
 </html>

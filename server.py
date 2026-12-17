@@ -1,5 +1,6 @@
 import asyncio
-from websockets.asyncio.server import serve
+import websockets
+from websockets.asyncio.server import Server
 
 # store all connected clients
 
@@ -16,7 +17,7 @@ async def chat_handler(websocket):
             print(f"Received message: {message}")
 
             # send the message to all connected clients
-            for client in connected_clients:
+            for client in connected_clients.copy():
                 await client.send(message)
 
     finally:
@@ -26,9 +27,12 @@ async def chat_handler(websocket):
 
 #start the websocket server
 async def main():
-    async with serve(chat_handler, "localhost", 8765):
+    #async with serve(chat_handler, "localhost", 8765):
+    async with websockets.serve(chat_handler, "0.0.0.0", 8765):
+
         print("Chat server started on ws://localhost:8765")
-        await asyncio.future()
+        await asyncio.Future()
 
 if __name__ == "__main__":
     asyncio.run(main())
+    
