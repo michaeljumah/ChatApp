@@ -18,7 +18,19 @@
 
 
             //display meassage received from server
-            socket.on
+            socket.onmessage = function(event){
+                const message = documment.createElement("p");
+                message.textContent = event.data;
+                message.appendChild(message);
+            };
+
+            //send message to the server
+            function sendMessage(){
+                if (socket.readyState === WebSocket.OPEN && input.value.trim()) {
+                    socket.send(input.value.trim());
+                    input.value = '';
+                }
+            }
         </script>
 
     </body>
